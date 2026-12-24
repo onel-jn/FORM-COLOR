@@ -3,6 +3,8 @@ import { CATEGORIES, TOOLS, getCategory, getTool } from '../data/tools.js';
 import { TOOL_ICONS } from '../data/icons.js';
 import { useApp } from '../hooks/AppContext.jsx';
 import { usePageMeta } from '../hooks/usePageMeta.js';
+import { HOME_FAQ } from '../data/guides.js';
+import Faq from '../components/ui/Faq.jsx';
 import Hero from '../components/home/Hero.jsx';
 import ToolCard from '../components/home/ToolCard.jsx';
 import s from '../components/home/home.module.css';
@@ -70,6 +72,7 @@ export default function Home() {
           </div>
         )}
       </section>
+      <div className={s.homeFaq}><Faq items={HOME_FAQ} /></div>
     </>
   );
 }

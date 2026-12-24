@@ -132,7 +132,7 @@
 /* 카테고리 줄과 카드 격자가 선 하나를 공유하는 견본 시트 */
 .categories {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   border: 1px solid var(--border);
   background: var(--surface);
 }
@@ -285,7 +285,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .categories {
-    grid-template-columns: repeat(7, auto);
+    grid-template-columns: repeat(8, auto);
     overflow-x: auto;
   }
   .categories button {
@@ -329,4 +329,11 @@
   .cardFoot {
     grid-column: 1 / -1;
   }
+}
+.homeFaq {
+  width: var(--page);
+  margin: clamp(56px, 8vw, 112px) auto 0;
+}
+.homeFaq > section {
+  max-width: 860px;
 }

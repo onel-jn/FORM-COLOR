@@ -28,7 +28,7 @@ const DIRECTION_HINT = {
   alternate: '갔다가 되돌아오기를 반복합니다. 2회 이상 반복할 때 보입니다.', 'alternate-reverse': '거꾸로 시작해 번갈아 재생합니다.',
 };
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default function CssAnimation() {
   const [st, set, reset] = useToolState('css-animation', DEFAULTS, isValid);

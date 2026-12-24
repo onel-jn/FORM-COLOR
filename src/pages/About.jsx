@@ -3,7 +3,7 @@ import { usePageMeta } from '../hooks/usePageMeta.js';
 import s from './pages.module.css';
 
 export default function About() {
-  usePageMeta('About', 'FORM & COLOR 소개');
+  usePageMeta();
   return (
     <article className={s.doc}>
       <h1>Create Better, Design Smarter.</h1>
@@ -19,7 +19,7 @@ export default function About() {
       <p>웹디자이너, UI/UX 디자이너, 웹퍼블리셔, 프론트엔드 개발자, 그리고 디자인을 처음 배우는 분을 위해 만들었습니다.</p>
       <h2>알아 두면 좋은 점</h2>
       <ul>
-        <li>가입이나 로그인 없이 12가지 도구를 모두 쓸 수 있습니다.</li>
+        <li>가입이나 로그인 없이 모든 도구를 쓸 수 있습니다.</li>
         <li>색상과 코드 계산은 모두 브라우저 안에서 처리합니다.</li>
         <li>어느 화면에서나 Ctrl K 또는 ⌘ K를 누르면 도구를 검색할 수 있습니다.</li>
       </ul>

@@ -4,7 +4,7 @@ import Button from '../components/ui/Button.jsx';
 import s from './pages.module.css';
 
 export default function Privacy() {
-  usePageMeta('Privacy Policy', 'FORM & COLOR 개인정보 처리 안내');
+  usePageMeta();
   const { clearSaved } = useApp();
   return (
     <article className={s.doc}>
@@ -12,8 +12,8 @@ export default function Privacy() {
       <p className={s.lead}>FORM &amp; COLOR는 이름이나 이메일 같은 개인정보를 요구하지 않고, 입력한 값을 서버로 보내지 않습니다.</p>
       <h2>브라우저에 저장하는 정보</h2>
       <p>즐겨찾기, 최근 사용한 도구, 도구별 설정값을 이 브라우저의 LocalStorage에 저장합니다. 이 정보는 기기 밖으로 나가지 않습니다.</p>
-      <h2>업로드한 이미지</h2>
-      <p>Glassmorphism Generator에서 고른 배경 이미지는 브라우저 안에서만 표시되고, 저장하거나 전송하지 않습니다.</p>
+      <h2>올린 이미지와 HTML</h2>
+      <p>Glassmorphism Generator와 OG Image &amp; Meta Generator에 올린 이미지, Heading Structure Checker에 넣은 HTML은 브라우저 안에서만 처리하고 저장하거나 전송하지 않습니다.</p>
       <h2>외부 서비스</h2>
       <p>
         Font Pairing Studio를 열면 선택한 폰트를 Google Fonts에서 불러옵니다. 이때 IP 주소와 브라우저 정보가 Google에 전달됩니다.

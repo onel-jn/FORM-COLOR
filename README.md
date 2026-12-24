@@ -1,7 +1,7 @@
 # FORM & COLOR
 
 **Create Better, Design Smarter.**
-웹디자인과 퍼블리싱에 자주 쓰는 12가지 도구를 모은 웹 유틸리티입니다. 가입 없이 브라우저에서 바로 작동합니다.
+웹디자인과 퍼블리싱에 자주 쓰는 15가지 도구를 모은 웹 유틸리티입니다. 가입 없이 브라우저에서 바로 작동합니다.
 
 | 분류 | 도구 |
 | --- | --- |
@@ -10,6 +10,7 @@
 | Typography | Font Pairing Studio, Typography Scale Generator |
 | Layout | Spacing Calculator, Placeholder Image Generator |
 | Effects | Box Shadow Generator, Glassmorphism Generator, CSS Animation Generator |
+| SEO | OG Image & Meta Generator, Heading Structure Checker, FAQ Section Generator |
 
 ## 실행
 
@@ -43,14 +44,24 @@ src/
     ui/         슬라이더, 컬러 필드, 프리셋, 코드 블록, 도구 화면 틀
   pages/        Home, ToolPage, About, Privacy
   tools/        도구별 폴더 (화면 .jsx + 계산 로직 .js + 스타일)
-scripts/        주소별 HTML 생성
+scripts/        주소별 HTML, sitemap.xml, robots.txt 생성
+public/og/      페이지별 공유 썸네일 (1200×630)
 ```
 
 ### 도구 추가하기
 
-1. `src/data/tools.js`와 `src/data/icons.js`에 항목을 추가합니다.
+1. `src/data/tools.js`, `src/data/icons.js`, `src/data/guides.js`(사용법과 FAQ)에 항목을 추가합니다.
 2. `src/tools/<id>/`에 화면을 만듭니다. `ToolLayout`에 `controls`, `preview`, `code`를 넘기면 됩니다.
 3. `src/tools/index.js`에 연결합니다.
+4. 공유 썸네일을 `public/og/<id>.png`로 넣습니다. 없으면 홈 썸네일을 씁니다.
+
+## SEO
+
+빌드할 때 모든 페이지의 본문을 HTML로 미리 만들고 제목, 설명, 대표 주소, 공유 태그, 구조화 데이터를 넣습니다. 내용은 `src/data/seo.js`와 `src/data/guides.js`에서 고칩니다.
+
+사이트 주소는 GitHub Pages와 Vercel에서 자동으로 정해집니다. 직접 정하려면 빌드할 때 환경 변수 `SITE_URL`을 넣으세요.
+
+`github.io/저장소이름/`처럼 하위 경로에 올리면 검색 엔진이 그 안의 `robots.txt`를 읽지 않습니다. 이때는 Google Search Console과 네이버 서치어드바이저에 `sitemap.xml` 주소를 직접 제출하세요.
 
 ## 데이터
 

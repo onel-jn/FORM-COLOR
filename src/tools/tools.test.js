@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, TOOLS, searchTools } from '../data/tools.js';
+import { GUIDES } from '../data/guides.js';
+import { ROUTES, getPage } from '../data/seo.js';
+import { faqHtml, faqJsonLd } from './faq-generator/faq.js';
+import { wrap } from './og-image/draw.js';
+import { metaTags } from './og-image/meta.js';
 import { mergeSaved } from '../lib/storage.js';
 import { buildPalette, fillUnlocked } from './color-palette/palette.js';
 import { addStop, gradientValue } from './gradient-studio/gradient.js';
@@ -13,8 +18,8 @@ import { buildSpacing, parseSteps } from './spacing-calculator/spacing.js';
 import { placeholderSvg, toDataUri } from './placeholder-image/placeholder.js';
 
 describe('도구 목록', () => {
-  it('12개이고 카테고리가 모두 유효하다', () => {
-    expect(TOOLS).toHaveLength(12);
+  it('15개이고 카테고리가 모두 유효하다', () => {
+    expect(TOOLS).toHaveLength(15);
     const ids = CATEGORIES.map((c) => c.id);
     for (const t of TOOLS) expect(t.categories.every((c) => ids.includes(c))).toBe(true);
   });
@@ -115,4 +120,35 @@ it('저장값이 손상되면 기본값을 쓴다', () => {
   expect(mergeSaved(d, { a: 'x', list: [{ c: 1 }], z: 9 })).toEqual(d);
   expect(mergeSaved(d, { a: 5, list: [] })).toEqual({ ...d, a: 5 });
   expect(mergeSaved(d, 'broken')).toEqual(d);
+});
+
+describe('SEO 도구', () => {
+  const meta = { title: 'A "B" <c>', description: '설명', siteName: 'S&T', url: 'https://a.com/x', imageUrl: 'https://a.com/i.png', size: '1200x630' };
+  it('메타 태그를 이스케이프하고 잘못된 주소는 뺀다', () => {
+    const out = metaTags(meta);
+    expect(out).toContain('content="A &quot;B&quot; &lt;c&gt;"');
+    expect(out).toContain('og:image:width" content="1200"');
+    const bad = metaTags({ ...meta, url: 'javascript:alert(1)', imageUrl: 'abc' });
+    expect(bad).not.toMatch(/javascript|og:image|og:url|undefined|null/);
+  });
+  it('긴 단어도 폭에 맞게 줄을 나눈다', () => {
+    const w = (t) => [...t].length;
+    expect(wrap(w, '가나다 라마 바사아자차', 5)).toEqual(['가나다', '라마', '바사아자차']);
+    expect(wrap(w, '가나다라마바사', 3)).toEqual(['가나다', '라마바', '사']);
+  });
+  it('FAQ 결과가 안전하고 JSON-LD가 올바르다', () => {
+    const st = { heading: 'F', layout: 'accordion', openFirst: true, items: [{ q: '<b>?', a: '1</script>\n\n2' }, { q: '빈 답', a: ' ' }] };
+    expect(faqHtml(st)).toContain('&lt;b&gt;?');
+    expect(faqHtml(st)).not.toContain('빈 답');
+    const json = faqJsonLd(st).replace(/^<script[^>]*>|<\/script>$/g, '');
+    expect(json).not.toContain('</script>');
+    expect(JSON.parse(json).mainEntity).toHaveLength(1);
+  });
+  it('모든 도구에 사용법과 FAQ, 고유한 제목이 있다', () => {
+    for (const t of TOOLS) {
+      expect(GUIDES[t.id].steps.length).toBeGreaterThan(2);
+      expect(GUIDES[t.id].faq.length).toBeGreaterThan(2);
+    }
+    expect(new Set(ROUTES.map((r) => getPage(r).title)).size).toBe(ROUTES.length);
+  });
 });

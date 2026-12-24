@@ -1,0 +1,85 @@
+.guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(40px, 6vw, 96px);
+  width: var(--page);
+  margin: clamp(56px, 8vw, 104px) auto 0;
+}
+.about h2,
+.faq h2 {
+  font-size: 1.625rem;
+  font-weight: 600;
+}
+.about p {
+  max-width: 34em;
+  margin-top: 14px;
+  line-height: 1.75;
+}
+.about ol {
+  display: grid;
+  gap: 10px;
+  max-width: 34em;
+  margin-top: 20px;
+  counter-reset: step;
+}
+.about li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  counter-increment: step;
+}
+.about li::before {
+  content: counter(step);
+  color: var(--accent-strong);
+  font: 600 1rem/1.6 var(--font-display);
+}
+.faq > div {
+  margin-top: 14px;
+  border-top: 1px solid var(--border-strong);
+}
+.faq details {
+  border-bottom: 1px solid var(--border);
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 16px;
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border: solid var(--primary);
+  border-width: 0 1.75px 1.75px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.faq details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.faq h3 {
+  font: 500 1.0625rem/1.5 var(--font-body);
+  letter-spacing: 0;
+}
+.faq summary:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.faq p {
+  max-width: 40em;
+  padding: 0 32px 20px 0;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+@media (max-width: 860px) {
+  .guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

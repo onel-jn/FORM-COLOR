@@ -17,6 +17,9 @@ const ART = {
   'border-radius': <div className={s.radius} />,
   'css-animation': <div className={s.motion}><i /><i /><i /><i /></div>,
   'spacing-calculator': <div className={s.spacing}>{[4, 8, 16, 24, 32, 48].map((n) => <i key={n} style={{ width: n }} />)}</div>,
+  'og-image': <div className={s.og}><b>Title</b><i /></div>,
+  'heading-checker': <div className={s.outline}><i>H1</i><i>H2</i><i>H3</i><i>H2</i></div>,
+  'faq-generator': <div className={s.faq}><i>Q</i><i>A</i><i>Q</i></div>,
   'placeholder-image': <div className={s.placeholder}>800 × 600</div>,
 };
 

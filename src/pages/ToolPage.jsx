@@ -4,7 +4,8 @@ import { TOOLS, getTool } from '../data/tools.js';
 import { TOOL_ICONS } from '../data/icons.js';
 import { useApp } from '../hooks/AppContext.jsx';
 import { usePageMeta } from '../hooks/usePageMeta.js';
-import { TOOL_VIEWS } from '../tools/index.js';
+import { getToolView } from '../tools/index.js';
+import ToolGuide from '../components/ui/ToolGuide.jsx';
 import NotFound from './NotFound.jsx';
 import s from './pages.module.css';
 
@@ -17,9 +18,9 @@ function related(tool) {
 }
 
 function KnownTool({ tool }) {
-  usePageMeta(tool.name, tool.description);
+  usePageMeta();
   const { addRecent } = useApp();
-  const View = TOOL_VIEWS[tool.id];
+  const View = getToolView(tool.id);
   useEffect(() => addRecent(tool.id), [tool.id, addRecent]);
 
   return (
@@ -27,6 +28,7 @@ function KnownTool({ tool }) {
       <Suspense fallback={<div className={s.loading} aria-busy="true" />}>
         <View />
       </Suspense>
+      <ToolGuide tool={tool} />
       <aside className={s.more}>
         <h2>이어서 쓰기 좋은 도구</h2>
         <ul>

@@ -1,8 +1,9 @@
+import { escapeHtml } from '../../lib/html.js';
+
 export const MAX_SIZE = 4000;
 
 const escapeXml = (t) =>
-  t.replace(/[^\t\n\r\x20-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, '')
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  escapeHtml(t.replace(/[^\t\n\r\x20-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, ''));
 
 export const labelText = ({ text, width, height }) => text.trim() || `${width} × ${height}`;
 

@@ -3,7 +3,7 @@ import { usePageMeta } from '../hooks/usePageMeta.js';
 import s from './pages.module.css';
 
 export default function NotFound() {
-  usePageMeta('페이지를 찾을 수 없음');
+  usePageMeta();
   return (
     <article className={s.doc}>
       <h1>페이지를 찾을 수 없습니다</h1>

@@ -1,5 +1,5 @@
 import {
-  Blend, CaseSensitive, Contrast, Image, Layers, MousePointerClick, Palette, Play, Ruler, Sparkles, Squircle, Type,
+  Blend, CaseSensitive, Contrast, Heading, Image, Layers, MessageCircleQuestion, MousePointerClick, Palette, Play, Ruler, Share2, Sparkles, Squircle, Type,
 } from 'lucide-react';
 
 export const TOOL_ICONS = {
@@ -15,4 +15,7 @@ export const TOOL_ICONS = {
   'css-animation': Play,
   'spacing-calculator': Ruler,
   'placeholder-image': Image,
+  'og-image': Share2,
+  'heading-checker': Heading,
+  'faq-generator': MessageCircleQuestion,
 };

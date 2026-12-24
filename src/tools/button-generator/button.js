@@ -1,7 +1,7 @@
 import { hexToHsl, hslToHex, readableOn, rgba } from '../../lib/color.js';
+import { escapeHtml } from '../../lib/html.js';
 import { pick, randInt } from '../../lib/random.js';
 
-const escapeHtml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const shadow = (st) => `0 ${st.shadowY}px ${st.shadowBlur}px ${rgba(st.shadowColor, st.shadowOpacity)}`;
 
 /** 상태별 스타일. 미리보기와 생성 코드가 같은 값을 쓰도록 한 곳에서 만듭니다. */

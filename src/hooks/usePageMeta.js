@@ -1,10 +1,23 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { getPage } from '../data/seo.js';
 
-const HOME_DESC = '색상, CSS, 타이포그래피, 레이아웃 작업을 위한 12가지 무료 웹디자인 도구. 가입 없이 브라우저에서 바로 사용하세요.';
+const put = (selector, attr, value) => document.querySelector(selector)?.setAttribute(attr, value);
 
-export function usePageMeta(title, description = HOME_DESC) {
+/** 화면을 옮길 때 제목, 설명, 대표 주소를 새 페이지에 맞춥니다. 첫 HTML에는 빌드할 때 이미 들어 있습니다. */
+export function usePageMeta() {
+  const { pathname } = useLocation();
   useEffect(() => {
-    document.title = title ? `${title} | FORM & COLOR` : 'FORM & COLOR | Create Better, Design Smarter.';
-    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
-  }, [title, description]);
+    const page = getPage(pathname);
+    document.title = page.title;
+    put('meta[name="description"]', 'content', page.description);
+    put('meta[property="og:title"]', 'content', page.title);
+    put('meta[property="og:description"]', 'content', page.description);
+    const site = document.querySelector('meta[name="site-url"]')?.content;
+    if (site && page.path) {
+      const url = page.path === '/' ? `${site}/` : site + page.path;
+      put('link[rel="canonical"]', 'href', url);
+      put('meta[property="og:url"]', 'content', url);
+    }
+  }, [pathname]);
 }
