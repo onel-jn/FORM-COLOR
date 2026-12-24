@@ -55,7 +55,7 @@ function Specimen({ name, heading, body, title, text }) {
 }
 
 export default function FontPairing() {
-  const [st, set, reset] = useToolState('font-pairing', DEFAULTS);
+  const [st, set, reset, share] = useToolState('font-pairing', DEFAULTS);
   const { heading, body, view } = st;
   const other = PAIRINGS.find((p) => p.name === st.compare) ?? PAIRINGS[0];
   const comparing = view === 'compare';
@@ -75,6 +75,7 @@ export default function FontPairing() {
   return (
     <ToolLayout
       toolId="font-pairing"
+      share={share}
       onReset={reset}
       onRandom={() => apply(pick(PAIRINGS.filter((p) => p.heading !== heading.font)))}
       controls={

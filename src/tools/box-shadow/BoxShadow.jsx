@@ -12,6 +12,7 @@ const DEFAULTS = {
   layers: [layer(0, 24, 48, -12, 24, '#7F6343'), layer(0, 4, 8, 0, 10, '#7F6343')],
   background: '#F1EBE2', card: '#FFFFFF', radius: 12,
 };
+const isValid = (st) => st.layers.length <= MAX_LAYERS;
 const PRESETS = [
   ['Subtle', [layer(0, 1, 3, 0, 14)]],
   ['Lifted', [layer(0, 10, 24, -6, 20), layer(0, 2, 4, 0, 8)]],
@@ -25,7 +26,7 @@ const PRESETS = [
 }));
 
 export default function BoxShadow() {
-  const [st, set, reset] = useToolState('box-shadow', DEFAULTS);
+  const [st, set, reset, share] = useToolState('box-shadow', DEFAULTS, isValid);
   const [selected, setSelected] = useState(0);
   const index = Math.min(selected, st.layers.length - 1);
   const active = st.layers[index];
@@ -34,6 +35,7 @@ export default function BoxShadow() {
   return (
     <ToolLayout
       toolId="box-shadow"
+      share={share}
       pin
       onReset={() => { reset(); setSelected(0); }}
       onRandom={() => set({ layers: randomLayers(active.color) })}

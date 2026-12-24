@@ -25,7 +25,7 @@ const PRESETS = [
 });
 
 export default function ButtonGenerator() {
-  const [st, set, reset] = useToolState('button-generator', DEFAULTS);
+  const [st, set, reset, share] = useToolState('button-generator', DEFAULTS);
   const r = buttonRules(st);
   const label = st.text.trim() || 'Button';
   const low = [['기본', contrastRatio(st.color, st.bg)], ['Hover', contrastRatio(st.hoverColor, st.hoverBg)]].filter(([, x]) => x < 4.5);
@@ -33,6 +33,7 @@ export default function ButtonGenerator() {
   return (
     <ToolLayout
       toolId="button-generator"
+      share={share}
       pin
       onReset={reset}
       onRandom={() => set(randomButton())}

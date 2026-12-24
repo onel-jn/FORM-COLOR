@@ -32,7 +32,7 @@ function ratioText(w, h) {
 }
 
 export default function PlaceholderImage() {
-  const [st, set, reset] = useToolState('placeholder-image', DEFAULTS, isValid);
+  const [st, set, reset, share] = useToolState('placeholder-image', DEFAULTS, isValid);
   const { notify } = useApp();
   const svg = placeholderSvg(st);
   const name = `placeholder-${st.width}x${st.height}`;
@@ -49,6 +49,7 @@ export default function PlaceholderImage() {
   return (
     <ToolLayout
       toolId="placeholder-image"
+      share={share}
       pin
       onReset={reset}
       onRandom={() => {

@@ -1,8 +1,10 @@
 import { ArrowUpDown, Check, X } from 'lucide-react';
 import Button from '../../components/ui/Button.jsx';
 import { ColorField, Group, Presets, TextField } from '../../components/ui/Fields.jsx';
+import SendColors from '../../components/ui/SendColors.jsx';
 import ToolLayout from '../../components/ui/ToolLayout.jsx';
 import { useToolState } from '../../hooks/useToolState.js';
+import { mostVivid } from '../../lib/colorHandoff.js';
 import { contrastRatio, formatRatio, hslToHex, suggestColor } from '../../lib/color.js';
 import { randInt } from '../../lib/random.js';
 import s from './contrast.module.css';
@@ -50,13 +52,14 @@ function Suggestion({ target, st, set }) {
 }
 
 export default function ContrastChecker() {
-  const [st, set, reset] = useToolState('contrast-checker', DEFAULTS);
+  const [st, set, reset, share] = useToolState('contrast-checker', DEFAULTS);
   const ratio = contrastRatio(st.fg, st.bg);
   const text = st.text || '텍스트 미리보기';
 
   return (
     <ToolLayout
       toolId="contrast-checker"
+      share={share}
       pin
       onReset={reset}
       onRandom={() => {
@@ -111,6 +114,7 @@ export default function ContrastChecker() {
         )}
         <p className={s.note}>큰 텍스트는 24px 이상, 또는 굵은 글씨로 18.66px 이상을 말합니다. (WCAG 2.2)</p>
       </section>
+      <SendColors from="contrast-checker" colors={[st.fg, st.bg]} main={mostVivid([st.fg, st.bg])} />
     </ToolLayout>
   );
 }

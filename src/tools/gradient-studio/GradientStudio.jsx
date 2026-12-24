@@ -1,8 +1,10 @@
 import { Plus, Trash2 } from 'lucide-react';
 import Button from '../../components/ui/Button.jsx';
 import { ColorField, Group, Presets, Segmented, Slider } from '../../components/ui/Fields.jsx';
+import SendColors from '../../components/ui/SendColors.jsx';
 import ToolLayout from '../../components/ui/ToolLayout.jsx';
 import { useToolState } from '../../hooks/useToolState.js';
+import { mostVivid } from '../../lib/colorHandoff.js';
 import { hexToRgb, rgbToHex } from '../../lib/color.js';
 import { MAX_STOPS, MIN_STOPS, addStop, gradientValue, randomGradient } from './gradient.js';
 import s from './gradient.module.css';
@@ -30,14 +32,16 @@ const mix = (a, b) => {
 };
 
 export default function GradientStudio() {
-  const [st, set, reset] = useToolState('gradient-studio', DEFAULTS, isValid);
+  const [st, set, reset, share] = useToolState('gradient-studio', DEFAULTS, isValid);
   const value = gradientValue(st);
+  const stopColors = st.stops.map((x) => x.color);
   const setStop = (i, patch) =>
     set((p) => ({ stops: p.stops.map((x, j) => (j === i ? { ...x, ...patch } : x)) }));
 
   return (
     <ToolLayout
       toolId="gradient-studio"
+      share={share}
       pin
       onReset={reset}
       onRandom={() => set(randomGradient())}
@@ -99,6 +103,8 @@ export default function GradientStudio() {
         </div>
       }
       code={[{ label: 'CSS', code: `background: ${value};` }]}
-    />
+    >
+      <SendColors from="gradient-studio" colors={stopColors} main={mostVivid(stopColors)} />
+    </ToolLayout>
   );
 }

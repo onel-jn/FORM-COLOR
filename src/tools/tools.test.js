@@ -5,6 +5,9 @@ import { ROUTES, getPage } from '../data/seo.js';
 import { faqHtml, faqJsonLd } from './faq-generator/faq.js';
 import { wrap } from './og-image/draw.js';
 import { metaTags } from './og-image/meta.js';
+import { contrastRatio } from '../lib/color.js';
+import { HANDOFF_TARGETS, colorPatch } from '../lib/colorHandoff.js';
+import { decodeState, encodeState } from '../lib/share.js';
 import { mergeSaved } from '../lib/storage.js';
 import { buildPalette, fillUnlocked } from './color-palette/palette.js';
 import { addStop, gradientValue } from './gradient-studio/gradient.js';
@@ -150,5 +153,33 @@ describe('SEO 도구', () => {
       expect(GUIDES[t.id].faq.length).toBeGreaterThan(2);
     }
     expect(new Set(ROUTES.map((r) => getPage(r).title)).size).toBe(ROUTES.length);
+  });
+});
+
+describe('공유 링크', () => {
+  it('한글을 포함해 그대로 되돌린다', () => {
+    const st = { text: '봄 🌸 <b>', n: -1.5, list: [{ c: '#FFFFFF', on: true }] };
+    const hash = encodeState(st);
+    expect(hash).toMatch(/^#s=[\w-]+$/);
+    expect(decodeState(hash)).toEqual(st);
+  });
+  it('망가지거나 지나치게 큰 값은 받지 않는다', () => {
+    for (const bad of ['', '#tools', '#s=', '#s=%%%', '#s=abc']) expect(decodeState(bad)).toBeNull();
+    for (const bad of [[1], { n: 1e9 }, { t: 'x'.repeat(3000) }, { l: Array(30).fill(1) }, { n: null }]) expect(decodeState(encodeState(bad))).toBeNull();
+  });
+});
+
+describe('색상 이어 쓰기', () => {
+  const sets = [['#B5764A', '#D0B9A9', '#4A89B5', '#9AB7CB', '#5B3E29'], ['#777777', '#808080'], ['#FFFFFF', '#FFFFFF'], ['#000000', '#101010']];
+  it('어떤 색을 넘겨도 올바른 HEX와 읽을 수 있는 글자색이 나온다', () => {
+    for (const colors of sets) {
+      for (const id of HANDOFF_TARGETS) expect(JSON.stringify(colorPatch(id, colors))).not.toMatch(/null|NaN|undefined/);
+      const og = colorPatch('og-image', colors);
+      const faq = colorPatch('faq-generator', colors);
+      const ph = colorPatch('placeholder-image', colors);
+      expect(contrastRatio(og.color, og.bg)).toBeGreaterThan(3);
+      expect(contrastRatio(faq.color, faq.bg)).toBeGreaterThan(3);
+      expect(contrastRatio(ph.fg, ph.bg)).toBeGreaterThan(2.9);
+    }
   });
 });

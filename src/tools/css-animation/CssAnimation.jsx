@@ -31,7 +31,7 @@ const DIRECTION_HINT = {
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default function CssAnimation() {
-  const [st, set, reset] = useToolState('css-animation', DEFAULTS, isValid);
+  const [st, set, reset, share] = useToolState('css-animation', DEFAULTS, isValid);
   const [run, setRun] = useState(() => (reduced() ? 0 : 1)); // 0이면 정지, 바뀔 때마다 처음부터 재생
   const [ended, setEnded] = useState(false);
   const playing = run > 0 && !ended;
@@ -53,6 +53,7 @@ export default function CssAnimation() {
   return (
     <ToolLayout
       toolId="css-animation"
+      share={share}
       pin
       onReset={() => { reset(); play(); }}
       onRandom={() => {

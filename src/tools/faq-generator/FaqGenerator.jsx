@@ -30,7 +30,7 @@ const PRESETS = [
 }));
 
 export default function FaqGenerator() {
-  const [st, set, reset] = useToolState('faq-generator', DEFAULTS, isValid);
+  const [st, set, reset, share] = useToolState('faq-generator', DEFAULTS, isValid);
   const { items } = st;
   const update = (i, patch) => set((p) => ({ items: p.items.map((x, j) => (j === i ? { ...x, ...patch } : x)) }));
   const move = (i, d) => set((p) => {
@@ -45,6 +45,7 @@ export default function FaqGenerator() {
   return (
     <ToolLayout
       toolId="faq-generator"
+      share={share}
       onReset={reset}
       controls={
         <>

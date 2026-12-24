@@ -26,7 +26,7 @@ const PRESETS = [
 ].map(([name, bg, color, accent]) => ({ name, bg, color, accent, thumb: { background: `radial-gradient(circle at 100% 0, ${accent} 0 26px, transparent 26.5px), linear-gradient(${color}, ${color}) 8px 38px / 34px 5px no-repeat, ${bg}` } }));
 
 export default function OgImage() {
-  const [st, set, reset] = useToolState('og-image', DEFAULTS, isValid);
+  const [st, set, reset, share] = useToolState('og-image', DEFAULTS, isValid);
   const [photo, setPhoto] = useState(null);
   const [image, setImage] = useState(null);
   const canvas = useRef();
@@ -77,6 +77,7 @@ export default function OgImage() {
   return (
     <ToolLayout
       toolId="og-image"
+      share={share}
       pin
       onReset={() => { reset(); setPhoto(null); }}
       onRandom={() => {

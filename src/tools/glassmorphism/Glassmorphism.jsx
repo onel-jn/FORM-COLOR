@@ -23,7 +23,7 @@ const PRESETS = [
 ];
 
 export default function Glassmorphism() {
-  const [st, set, reset] = useToolState('glassmorphism', DEFAULTS);
+  const [st, set, reset, share] = useToolState('glassmorphism', DEFAULTS);
   const [photo, setPhoto] = useState(null);
   const file = useRef();
   const { notify } = useApp();
@@ -59,6 +59,7 @@ export default function Glassmorphism() {
   return (
     <ToolLayout
       toolId="glassmorphism"
+      share={share}
       pin
       onReset={() => { reset(); setPhoto(null); }}
       onRandom={() => set({

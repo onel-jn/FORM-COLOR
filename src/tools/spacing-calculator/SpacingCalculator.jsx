@@ -15,7 +15,7 @@ const USES = [
 ];
 
 export default function SpacingCalculator() {
-  const [st, set, reset] = useToolState('spacing-calculator', DEFAULTS, isValid);
+  const [st, set, reset, share] = useToolState('spacing-calculator', DEFAULTS, isValid);
   const [draft, setDraft] = useState(null);
   const parsed = draft === null ? {} : parseSteps(draft);
   const list = buildSpacing(st);
@@ -28,6 +28,7 @@ export default function SpacingCalculator() {
   return (
     <ToolLayout
       toolId="spacing-calculator"
+      share={share}
       onReset={() => { reset(); setDraft(null); }}
       controls={
         <>

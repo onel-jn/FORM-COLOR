@@ -2,6 +2,7 @@ import { Download, Lock, LockOpen, RefreshCw } from 'lucide-react';
 import Button from '../../components/ui/Button.jsx';
 import CopyButton from '../../components/ui/CopyButton.jsx';
 import { ColorField, Group, Presets, Select } from '../../components/ui/Fields.jsx';
+import SendColors from '../../components/ui/SendColors.jsx';
 import ToolLayout from '../../components/ui/ToolLayout.jsx';
 import { useApp } from '../../hooks/AppContext.jsx';
 import { useToolState } from '../../hooks/useToolState.js';
@@ -49,7 +50,7 @@ async function drawPng(colors) {
 }
 
 export default function ColorPalette() {
-  const [{ scheme, colors }, set, reset] = useToolState('color-palette', DEFAULTS, isValid);
+  const [{ scheme, colors }, set, reset, share] = useToolState('color-palette', DEFAULTS, isValid);
   const { copy, notify } = useApp();
   const base = colors[0].hex;
   const allLocked = colors.every((c) => c.locked);
@@ -76,6 +77,7 @@ export default function ColorPalette() {
   return (
     <ToolLayout
       toolId="color-palette"
+      share={share}
       onReset={reset}
       onRandom={() => regenerate(colors[0].locked ? base : randomBase(), scheme, true)}
       controls={
@@ -134,6 +136,8 @@ export default function ColorPalette() {
         </>
       }
       code={[{ label: 'CSS', code: paletteCss(colors) }]}
-    />
+    >
+      <SendColors from="color-palette" colors={colors.map((c) => c.hex)} />
+    </ToolLayout>
   );
 }

@@ -1,11 +1,12 @@
 import { Suspense, useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { TOOLS, getTool } from '../data/tools.js';
 import { TOOL_ICONS } from '../data/icons.js';
 import { useApp } from '../hooks/AppContext.jsx';
 import { usePageMeta } from '../hooks/usePageMeta.js';
 import { getToolView } from '../tools/index.js';
 import ToolGuide from '../components/ui/ToolGuide.jsx';
+import { hasShared } from '../lib/share.js';
 import NotFound from './NotFound.jsx';
 import s from './pages.module.css';
 
@@ -51,5 +52,8 @@ function KnownTool({ tool }) {
 
 export default function ToolPage() {
   const tool = getTool(useParams().toolId);
-  return tool ? <KnownTool key={tool.id} tool={tool} /> : <NotFound />;
+  const { hash, key } = useLocation();
+  // 같은 도구에서 다른 공유 링크를 열어도 새 설정으로 다시 시작합니다.
+  const visit = hasShared(hash) ? key : '';
+  return tool ? <KnownTool key={tool.id + visit} tool={tool} /> : <NotFound />;
 }

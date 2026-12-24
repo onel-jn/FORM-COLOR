@@ -1,4 +1,5 @@
-import { RotateCcw, Shuffle, Star } from 'lucide-react';
+import { useEffect } from 'react';
+import { Link2, RotateCcw, Shuffle, Star } from 'lucide-react';
 import { getCategory, getTool } from '../../data/tools.js';
 import { useApp } from '../../hooks/AppContext.jsx';
 import Button from './Button.jsx';
@@ -10,10 +11,20 @@ import s from './toolLayout.module.css';
  * PC: 왼쪽 설정 / 오른쪽 미리보기와 코드. 모바일: 세로 배치.
  * pin을 켜면 모바일에서 설정을 만지는 동안 미리보기가 화면 아래에 붙어 있습니다.
  */
-export default function ToolLayout({ toolId, controls, preview, previewLabel = 'Preview', previewAction, code, onReset, onRandom, randomLabel = 'Random', actions, pin = false, children }) {
+export default function ToolLayout({ toolId, share, controls, preview, previewLabel = 'Preview', previewAction, code, onReset, onRandom, randomLabel = 'Random', actions, pin = false, children }) {
   const tool = getTool(toolId);
-  const { favorites, toggleFavorite, notify } = useApp();
+  const { favorites, toggleFavorite, notify, copy } = useApp();
   const fav = favorites.includes(toolId);
+
+  const broken = share?.broken;
+  useEffect(() => {
+    if (broken) notify('공유 링크를 읽지 못해 내 설정으로 열었습니다.', 'error');
+  }, [broken, notify]);
+
+  const copyLink = async () => {
+    const url = share.getUrl();
+    if ((await copy(url, '공유 링크')) && url.length > 4000) notify('링크를 복사했습니다. 내용이 길어 일부 메신저에서는 잘릴 수 있습니다.');
+  };
 
   return (
     <article className={s.tool}>
@@ -24,11 +35,24 @@ export default function ToolLayout({ toolId, controls, preview, previewLabel = '
             {tool.description} <span className={s.cats}>{tool.categories.map((c) => getCategory(c).name).join(', ')}</span>
           </p>
         </div>
-        <Button aria-pressed={fav} onClick={() => toggleFavorite(toolId)} className={s.fav}>
-          <Star size={18} strokeWidth={1.75} fill={fav ? 'var(--accent)' : 'none'} aria-hidden="true" />
-          즐겨찾기
-        </Button>
+        <div className={s.headActions}>
+          {share && <Button icon={Link2} onClick={copyLink} title="지금 설정이 담긴 주소를 복사합니다">링크 공유</Button>}
+          <Button aria-pressed={fav} onClick={() => toggleFavorite(toolId)}>
+            <Star size={18} strokeWidth={1.75} fill={fav ? 'var(--accent)' : 'none'} aria-hidden="true" />
+            즐겨찾기
+          </Button>
+        </div>
       </header>
+      {share?.incoming && (
+        <div className={s.incoming} role="status">
+          <p>
+            {share.incoming === 'share' ? '공유받은 설정을 보고 있습니다.' : '이전 도구의 색을 가져왔습니다.'}
+            {' '}값을 바꾸면 내 설정으로 저장됩니다.
+          </p>
+          <Button size="small" onClick={share.keep}>이대로 저장</Button>
+          <Button size="small" variant="ghost" onClick={share.restore}>원래 내 설정으로</Button>
+        </div>
+      )}
 
       <div className={s.workspace}>
         <div className={s.controls}>{controls}</div>

@@ -14,6 +14,8 @@ export default function Privacy() {
       <p>즐겨찾기, 최근 사용한 도구, 도구별 설정값을 이 브라우저의 LocalStorage에 저장합니다. 이 정보는 기기 밖으로 나가지 않습니다.</p>
       <h2>올린 이미지와 HTML</h2>
       <p>Glassmorphism Generator와 OG Image &amp; Meta Generator에 올린 이미지, Heading Structure Checker에 넣은 HTML은 브라우저 안에서만 처리하고 저장하거나 전송하지 않습니다.</p>
+      <h2>공유 링크</h2>
+      <p>링크 공유를 누르면 지금 설정과 입력한 문구가 주소 안에 담깁니다. 서버에는 저장하지 않지만 링크를 받은 사람은 내용을 볼 수 있으니, 민감한 문구는 넣지 마세요. 올린 이미지는 링크에 담기지 않습니다.</p>
       <h2>외부 서비스</h2>
       <p>
         Font Pairing Studio를 열면 선택한 폰트를 Google Fonts에서 불러옵니다. 이때 IP 주소와 브라우저 정보가 Google에 전달됩니다.

@@ -5,6 +5,7 @@ import { RATIOS, buildScale, scaleRules, scaleVars } from './scale.js';
 import s from './scale.module.css';
 
 const DEFAULTS = { base: 16, ratio: 1.25, headingWeight: 600, bodyWeight: 400, text: '더 나은 디자인을 만드는 방법', unit: 'px' };
+const isValid = (st) => st.base >= 10 && st.base <= 24 && st.ratio > 1 && st.ratio <= 2;
 const PRESETS = [
   { name: '앱, 대시보드', base: 14, ratio: 1.2 }, { name: '일반 웹사이트', base: 16, ratio: 1.25 },
   { name: '블로그, 매거진', base: 18, ratio: 1.333 }, { name: '랜딩 페이지', base: 16, ratio: 1.5 },
@@ -12,13 +13,14 @@ const PRESETS = [
 const WEIGHTS = [300, 400, 500, 600, 700, 800].map((w) => ({ value: w, label: String(w) }));
 
 export default function TypeScale() {
-  const [st, set, reset] = useToolState('type-scale', DEFAULTS);
+  const [st, set, reset, share] = useToolState('type-scale', DEFAULTS, isValid);
   const scale = buildScale(st);
   const known = RATIOS.some((r) => r.value === st.ratio);
 
   return (
     <ToolLayout
       toolId="type-scale"
+      share={share}
       onReset={reset}
       controls={
         <>
