@@ -1,0 +1,45 @@
+.count {
+  display: flex;
+  gap: 6px;
+}
+.count button {
+  padding-inline: 10px;
+}
+.stage {
+  min-width: 0;
+  min-height: 400px;
+  padding: 24px;
+}
+.box {
+  box-sizing: content-box;
+  max-width: 100%;
+  outline: 1px dashed var(--border-strong);
+  outline-offset: 6px;
+}
+.cell {
+  min-width: 56px;
+  min-height: 56px;
+  padding: 8px 20px;
+  border-radius: var(--radius-s);
+  background: #d9c7ac;
+  font: 600 1.125rem/1 var(--font-display);
+}
+.cell[data-mode='grid'] {
+  min-width: 0;
+  padding-inline: 8px;
+}
+.cell:hover {
+  background: #cdb592;
+}
+.cell[aria-pressed='true'] {
+  background: var(--primary);
+  color: #fff;
+}
+@media (max-width: 960px) {
+  .stage {
+    height: 100%;
+    min-height: 0;
+    overflow: auto;
+    padding: 16px;
+  }
+}

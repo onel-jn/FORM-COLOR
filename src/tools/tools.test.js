@@ -8,6 +8,10 @@ import { metaTags } from './og-image/meta.js';
 import { contrastRatio } from '../lib/color.js';
 import { HANDOFF_TARGETS, colorPatch } from '../lib/colorHandoff.js';
 import { decodeState, encodeState } from '../lib/share.js';
+import { crc32, makeZip } from '../lib/zip.js';
+import { cleanPath, faviconHtml, firstChars, makeIco, manifest } from './favicon-generator/favicon.js';
+import { containerRules, itemRules, layoutCss, newItem } from './flex-grid/layout.js';
+import { clampValue, fluidVars, sizeAt, varNames } from './fluid-type/fluid.js';
 import { mergeSaved } from '../lib/storage.js';
 import { buildPalette, fillUnlocked } from './color-palette/palette.js';
 import { addStop, gradientValue } from './gradient-studio/gradient.js';
@@ -21,8 +25,8 @@ import { buildSpacing, parseSteps } from './spacing-calculator/spacing.js';
 import { placeholderSvg, toDataUri } from './placeholder-image/placeholder.js';
 
 describe('도구 목록', () => {
-  it('15개이고 카테고리가 모두 유효하다', () => {
-    expect(TOOLS).toHaveLength(15);
+  it('18개이고 카테고리가 모두 유효하다', () => {
+    expect(TOOLS).toHaveLength(18);
     const ids = CATEGORIES.map((c) => c.id);
     for (const t of TOOLS) expect(t.categories.every((c) => ids.includes(c))).toBe(true);
   });
@@ -181,5 +185,54 @@ describe('색상 이어 쓰기', () => {
       expect(contrastRatio(faq.color, faq.bg)).toBeGreaterThan(3);
       expect(contrastRatio(ph.fg, ph.bg)).toBeGreaterThan(2.9);
     }
+  });
+});
+
+describe('Fluid Type', () => {
+  const vp = { minVw: 360, maxVw: 1280, root: 16 };
+  /** clamp() 문자열을 실제로 계산해 본다 */
+  const evaluate = (css, vw) => {
+    const m = css.match(/^clamp\(([\d.]+)rem, (?:(-?[\d.]+)rem ([+-]) )?(-?[\d.]+)vw, ([\d.]+)rem\)$/);
+    const mid = Number(m[2] ?? 0) * 16 + (m[3] === '-' ? -1 : 1) * Number(m[4]) * (vw / 100);
+    return Math.min(Number(m[5]) * 16, Math.max(Number(m[1]) * 16, mid));
+  };
+  it('두 끝과 중간에서 정한 크기가 나온다', () => {
+    for (const x of [{ min: 36, max: 64 }, { min: 16, max: 18 }, { min: 40, max: 20 }, { min: 9, max: 32 }]) {
+      const css = clampValue(x, vp);
+      for (const vw of [320, 360, 700, 1000, 1280, 1920]) expect(evaluate(css, vw)).toBeCloseTo(sizeAt(x, vp, vw), 1);
+    }
+    expect(clampValue({ min: 16, max: 16 }, vp)).toBe('1rem');
+  });
+  it('이름을 안전하게 바꾸고 겹치지 않게 한다', () => {
+    expect(varNames([{ name: 'H1' }, { name: 'h1' }, { name: '제목' }, { name: '}; evil {' }])).toEqual(['h1', 'h1-2', 'size-3', 'evil']);
+    expect(fluidVars({ ...vp, items: [{ name: 'x', min: 10, max: 20 }] })).toContain('--text-x: clamp(');
+  });
+});
+
+describe('Flexbox & Grid', () => {
+  const st = { mode: 'grid', items: [{ ...newItem(), col: 5 }, newItem()], gapX: 8, gapY: 16, columns: 3, auto: false, minCol: 100, rowHeight: 0, gridJustify: 'stretch', gridAlign: 'stretch' };
+  it('기본값은 빼고 필요한 속성만 쓴다', () => {
+    expect(containerRules(st)).toEqual({ display: 'grid', 'grid-template-columns': 'repeat(3, minmax(0, 1fr))', gap: '16px 8px' });
+    expect(layoutCss(st)).not.toContain('nth-child(2)');
+  });
+  it('열 수보다 넓게 걸치지 않는다', () => expect(itemRules(st, st.items[0])['grid-column']).toBe('span 3'));
+});
+
+describe('Favicon', () => {
+  it('CRC와 ZIP 구조가 올바르다', () => {
+    expect(crc32(new TextEncoder().encode('123456789'))).toBe(0xcbf43926);
+    const zip = makeZip([{ name: 'a.txt', data: new Uint8Array([1, 2]) }]);
+    expect(Array.from(zip.slice(0, 4))).toEqual([0x50, 0x4b, 3, 4]);
+  });
+  it('ICO 머리말이 이미지 위치를 가리킨다', () => {
+    const ico = makeIco([{ size: 16, data: new Uint8Array([7]) }, { size: 32, data: new Uint8Array([8, 9]) }]);
+    const v = new DataView(ico.buffer);
+    expect([v.getUint16(2, true), v.getUint16(4, true), ico[v.getUint32(18, true)], ico[v.getUint32(34, true)]]).toEqual([1, 2, 7, 8]);
+  });
+  it('경로와 글자를 다듬는다', () => {
+    expect(['', '/', 'a', '/a/', 'a//b'].map(cleanPath)).toEqual(['/', '/', '/a/', '/a/', '/a/b/']);
+    expect(firstChars(' 👨‍👩‍👧가나 ')).toBe('👨‍👩‍👧가');
+    expect(faviconHtml({ path: '"><script>', bg: '#FFFFFF' })).not.toContain('<script');
+    expect(JSON.parse(manifest({ siteName: '내 "사이트"', path: '/x', bg: '#FFFFFF' })).icons[0].src).toBe('/x/icon-192.png');
   });
 });

@@ -334,6 +334,3 @@
   width: var(--page);
   margin: clamp(56px, 8vw, 112px) auto 0;
 }
-.homeFaq > section {
-  max-width: 860px;
-}

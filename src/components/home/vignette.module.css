@@ -205,6 +205,52 @@
   background: #fff;
 }
 .faq i:nth-child(2) { margin-left: 26px; background: var(--accent); }
+.fluid {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1;
+}
+.fluid i {
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--primary);
+}
+.fluid i:nth-child(1) { width: 32px; height: 54px; font-size: 0.9375rem; }
+.fluid i:nth-child(2) { width: 56px; height: 68px; font-size: 1.625rem; }
+.fluid i:nth-child(3) { width: 98px; height: 78px; background: var(--primary); color: #fff; font-size: 2.75rem; }
+.bento {
+  display: grid;
+  grid-template: repeat(2, 42px) / repeat(4, 40px);
+  gap: 6px;
+}
+.bento i {
+  background: #d3bd9d;
+}
+.bento i:nth-child(1) { grid-area: span 2 / span 2; background: var(--primary); }
+.bento i:nth-child(4) { grid-column: span 1; background: var(--accent); }
+.favicon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 172px;
+  padding: 14px 16px;
+  border-radius: 10px 10px 0 0;
+  background: #fff;
+  font-weight: 500;
+}
+.favicon i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font: 600 1.375rem/1 var(--font-display);
+}
 @media (max-width: 560px) {
   .box {
     height: 116px;

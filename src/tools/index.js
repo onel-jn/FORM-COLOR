@@ -17,6 +17,9 @@ const LOADERS = {
   'og-image': () => import('./og-image/OgImage.jsx'),
   'heading-checker': () => import('./heading-checker/HeadingChecker.jsx'),
   'faq-generator': () => import('./faq-generator/FaqGenerator.jsx'),
+  'fluid-type': () => import('./fluid-type/FluidType.jsx'),
+  'flex-grid': () => import('./flex-grid/FlexGrid.jsx'),
+  'favicon-generator': () => import('./favicon-generator/FaviconGenerator.jsx'),
 };
 
 const loaded = {};

@@ -496,3 +496,8 @@ textarea.text {
     inset: calc(var(--header-h) + 12px) 0 auto;
   }
 }
+@media (max-width: 370px) {
+  .codeBar {
+    flex-wrap: wrap;
+  }
+}

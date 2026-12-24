@@ -48,6 +48,7 @@ const HANDOFF = {
     const { h, s, l } = hexToHsl(bg);
     return { bg, color: textOn(bg, colors), border: hslToHex({ h, s, l: Math.max(0, l - 10) }), accent: contrastRatio(main, bg) >= 3 ? main : textOn(bg, colors) };
   },
+  'favicon-generator': (colors, main) => ({ bg: main, color: textOn(main, colors) }),
   'placeholder-image': (colors, main) => ({ bg: main, fg: textOn(main, colors) }),
 };
 

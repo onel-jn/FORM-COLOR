@@ -72,7 +72,11 @@ export default function Home() {
           </div>
         )}
       </section>
-      <div className={s.homeFaq}><Faq items={HOME_FAQ} /></div>
+      <div className={s.homeFaq}>
+        <Faq items={HOME_FAQ} wide>
+          <p>찾는 답이 없으면 <Link to="/about">About 페이지</Link>에서 문의해 주세요.</p>
+        </Faq>
+      </div>
     </>
   );
 }

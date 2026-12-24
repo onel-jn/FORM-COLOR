@@ -20,6 +20,9 @@ const ART = {
   'og-image': <div className={s.og}><b>Title</b><i /></div>,
   'heading-checker': <div className={s.outline}><i>H1</i><i>H2</i><i>H3</i><i>H2</i></div>,
   'faq-generator': <div className={s.faq}><i>Q</i><i>A</i><i>Q</i></div>,
+  'fluid-type': <div className={s.fluid}><i>Aa</i><i>Aa</i><i>Aa</i></div>,
+  'flex-grid': <div className={s.bento}><i /><i /><i /><i /><i /></div>,
+  'favicon-generator': <div className={s.favicon}><i>F</i><span>My Site</span></div>,
   'placeholder-image': <div className={s.placeholder}>800 × 600</div>,
 };
 

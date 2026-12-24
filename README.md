@@ -1,16 +1,16 @@
 # FORM & COLOR
 
 **Create Better, Design Smarter.**
-웹디자인과 퍼블리싱에 자주 쓰는 15가지 도구를 모은 웹 유틸리티입니다. 가입 없이 브라우저에서 바로 작동합니다.
+웹디자인과 퍼블리싱에 자주 쓰는 18가지 도구를 모은 웹 유틸리티입니다. 가입 없이 브라우저에서 바로 작동합니다.
 
 | 분류 | 도구 |
 | --- | --- |
 | Color | Color Palette Generator, Gradient Studio, Contrast Checker |
 | CSS | Button Generator, Border Radius Generator |
-| Typography | Font Pairing Studio, Typography Scale Generator |
-| Layout | Spacing Calculator, Placeholder Image Generator |
+| Typography | Font Pairing Studio, Typography Scale Generator, Fluid Type Calculator |
+| Layout | Spacing Calculator, Placeholder Image Generator, Flexbox & Grid Playground |
 | Effects | Box Shadow Generator, Glassmorphism Generator, CSS Animation Generator |
-| SEO | OG Image & Meta Generator, Heading Structure Checker, FAQ Section Generator |
+| SEO | OG Image & Meta Generator, Heading Structure Checker, FAQ Section Generator, Favicon Generator |
 
 ## 실행
 

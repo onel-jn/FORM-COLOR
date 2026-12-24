@@ -1,5 +1,5 @@
 import {
-  Blend, CaseSensitive, Contrast, Heading, Image, Layers, MessageCircleQuestion, MousePointerClick, Palette, Play, Ruler, Share2, Sparkles, Squircle, Type,
+  AppWindow, Blend, CaseSensitive, Contrast, Heading, Image, LayoutGrid, Layers, MessageCircleQuestion, MousePointerClick, Palette, Play, Scaling, Ruler, Share2, Sparkles, Squircle, Type,
 } from 'lucide-react';
 
 export const TOOL_ICONS = {
@@ -17,5 +17,8 @@ export const TOOL_ICONS = {
   'placeholder-image': Image,
   'og-image': Share2,
   'heading-checker': Heading,
+  'fluid-type': Scaling,
+  'flex-grid': LayoutGrid,
+  'favicon-generator': AppWindow,
   'faq-generator': MessageCircleQuestion,
 };

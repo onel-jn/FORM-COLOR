@@ -4,10 +4,10 @@
 export const CATEGORIES = [
   { id: 'color', name: 'Color', description: '팔레트, 그라데이션, 명도 대비' },
   { id: 'css', name: 'CSS', description: '바로 붙여 넣는 스타일 코드' },
-  { id: 'typography', name: 'Typography', description: '폰트 조합과 크기 체계' },
-  { id: 'layout', name: 'Layout', description: '간격 시스템과 시안 이미지' },
+  { id: 'typography', name: 'Typography', description: '폰트 조합과 글자 크기' },
+  { id: 'layout', name: 'Layout', description: '간격, 배치, 시안 이미지' },
   { id: 'effects', name: 'Effects', description: '그림자, 유리 질감, 움직임' },
-  { id: 'seo', name: 'SEO', description: '공유 이미지, 제목 구조, FAQ' },
+  { id: 'seo', name: 'SEO', description: '공유 이미지, 파비콘, FAQ' },
 ];
 
 export const TOOLS = [
@@ -130,6 +130,30 @@ export const TOOLS = [
     description: 'FAQ 화면의 HTML, CSS와 구조화 데이터를 함께 만듭니다.',
     categories: ['seo', 'css'],
     keywords: '자주 묻는 질문 아코디언 accordion 구조화 데이터 스키마 schema json-ld seo aeo',
+  },
+  {
+    id: 'fluid-type',
+    name: 'Fluid Type Calculator',
+    ko: '반응형 글자 크기 계산기',
+    description: '화면 폭에 따라 자연스럽게 커지는 clamp() 값을 계산합니다.',
+    categories: ['typography', 'css'],
+    keywords: '반응형 글자 크기 플루이드 clamp vw rem 폰트 사이즈 타이포그래피 responsive',
+  },
+  {
+    id: 'flex-grid',
+    name: 'Flexbox & Grid Playground',
+    ko: 'CSS 레이아웃 연습장',
+    description: '배치를 눈으로 보며 Flexbox와 Grid 코드를 만듭니다.',
+    categories: ['layout', 'css'],
+    keywords: '플렉스 그리드 레이아웃 정렬 배치 가운데 정렬 벤토 flexbox grid align justify columns 열',
+  },
+  {
+    id: 'favicon-generator',
+    name: 'Favicon Generator',
+    ko: '파비콘 만들기',
+    description: '글자나 로고로 파비콘을 만들고 필요한 파일을 한 번에 받습니다.',
+    categories: ['seo'],
+    keywords: '파비콘 아이콘 ico 브라우저 탭 앱 아이콘 apple touch icon manifest 로고',
   },
 ];
 
