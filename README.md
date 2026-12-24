@@ -63,6 +63,10 @@ public/og/      페이지별 공유 썸네일 (1200×630)
 
 `github.io/저장소이름/`처럼 하위 경로에 올리면 검색 엔진이 그 안의 `robots.txt`를 읽지 않습니다. 이때는 Google Search Console과 네이버 서치어드바이저에 `sitemap.xml` 주소를 직접 제출하세요.
 
+## 문의 메일
+
+About 페이지의 문의 영역은 메일 주소를 설정해야 나타납니다. 저장소의 Settings > Secrets and variables > Actions > Variables에서 `CONTACT_EMAIL`을 추가하고 다시 배포하세요. 로컬에서는 `.env.local`에 `VITE_CONTACT_EMAIL`을 넣습니다.
+
 ## 데이터
 
 즐겨찾기, 최근 사용, 도구 설정은 브라우저의 LocalStorage에만 저장합니다. 외부 연결은 Font Pairing Studio가 Google Fonts를 불러올 때 한 곳뿐이며, 실패하면 시스템 폰트로 표시합니다.

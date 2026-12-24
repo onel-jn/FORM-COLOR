@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Contact from '../components/ui/Contact.jsx';
 import { usePageMeta } from '../hooks/usePageMeta.js';
 import s from './pages.module.css';
 
@@ -24,6 +25,7 @@ export default function About() {
         <li>어느 화면에서나 Ctrl K 또는 ⌘ K를 누르면 도구를 검색할 수 있습니다.</li>
       </ul>
       <Link to="/#tools" className={s.cta}>도구 둘러보기</Link>
+      <Contact />
     </article>
   );
 }
