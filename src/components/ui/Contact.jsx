@@ -1,5 +1,6 @@
 import { Mail } from 'lucide-react';
 import { useApp } from '../../hooks/AppContext.jsx';
+import { copyText } from '../../lib/clipboard.js';
 import CopyButton from './CopyButton.jsx';
 import s from '../../pages/pages.module.css';
 
@@ -11,10 +12,12 @@ const APP_LINK = `mailto:${EMAIL}?subject=${SUBJECT}`;
 const GMAIL_LINK = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${SUBJECT}`;
 
 export default function Contact() {
-  const { copy } = useApp();
+  const { notify } = useApp();
   if (!isEmail) return null;
   // 기본 메일 앱이 없으면 mailto 링크는 아무 반응이 없습니다. 그때도 쓸 수 있게 주소를 함께 복사합니다.
-  const openApp = () => copy(EMAIL, '메일 앱이 열리지 않으면 붙여 넣으세요. 메일 주소');
+  const openApp = async () => {
+    if (await copyText(EMAIL)) notify('메일 주소를 복사했습니다. 메일 앱이 열리지 않으면 붙여 넣어 주세요.');
+  };
   return (
     <section id="contact" className={s.contact} aria-labelledby="contact-title">
       <h2 id="contact-title">만든 사람과 작업 문의</h2>
