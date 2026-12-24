@@ -12,6 +12,9 @@ const DEFAULTS = {
   type: 'linear', angle: 120, shape: 'circle', x: 50, y: 50, width: 100, height: 440,
   stops: [stop('#34332F', 0), stop('#B5764A', 50), stop('#F0D9B8', 100)],
 };
+const isValid = (st) =>
+  st.stops.length >= MIN_STOPS && st.stops.length <= MAX_STOPS &&
+  ['linear', 'radial', 'conic'].includes(st.type) && ['circle', 'ellipse'].includes(st.shape);
 const PRESETS = [
   ['Dusk', { type: 'linear', angle: 160, stops: [stop('#2B2D52', 0), stop('#8E4A6B', 50), stop('#F2A66F', 100)] }],
   ['Linen', { type: 'linear', angle: 135, stops: [stop('#F7F5F0', 0), stop('#D8C6AC', 100)] }],
@@ -27,7 +30,7 @@ const mix = (a, b) => {
 };
 
 export default function GradientStudio() {
-  const [st, set, reset] = useToolState('gradient-studio', DEFAULTS);
+  const [st, set, reset] = useToolState('gradient-studio', DEFAULTS, isValid);
   const value = gradientValue(st);
   const setStop = (i, patch) =>
     set((p) => ({ stops: p.stops.map((x, j) => (j === i ? { ...x, ...patch } : x)) }));

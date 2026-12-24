@@ -6,6 +6,7 @@ import s from './radius.module.css';
 
 const all = (n) => [n, n, n, n];
 const DEFAULTS = { h: [96, 24, 96, 24], v: all(24), unit: 'px', linked: false, elliptical: false, color: '#B59A7A' };
+const isValid = (st) => st.h.length === 4 && st.v.length === 4 && st.unit in LIMIT;
 const PRESETS = [
   ['Soft', { h: all(12), unit: 'px', linked: true }],
   ['Circle', { h: all(50), unit: '%', linked: true }],
@@ -22,7 +23,7 @@ const PRESETS = [
 });
 
 export default function BorderRadius() {
-  const [st, set, reset] = useToolState('border-radius', DEFAULTS);
+  const [st, set, reset] = useToolState('border-radius', DEFAULTS, isValid);
   const { h, v, unit, linked, elliptical } = st;
   const value = radiusValue(st);
   const setAt = (key, i, n) => set((p) => ({ [key]: p[key].map((x, j) => (j === i ? n : x)) }));

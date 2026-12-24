@@ -123,6 +123,21 @@
   }
 }
 @media (max-width: 560px) {
+  .previewBar {
+    gap: 4px;
+    padding-right: 6px;
+  }
+  .previewActions {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .previewActions button {
+    gap: 4px;
+    padding-inline: 7px;
+  }
+  .previewActions button svg {
+    display: none;
+  }
   .tool {
     width: 100%;
   }
@@ -139,5 +154,10 @@
   .workspace {
     border-inline: 0;
     border-radius: 0;
+  }
+}
+@media (max-width: 370px) {
+  .previewActions {
+    flex-wrap: wrap;
   }
 }

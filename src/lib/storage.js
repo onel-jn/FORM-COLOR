@@ -1,5 +1,6 @@
 // LocalStorage는 시크릿 모드나 용량 초과로 실패할 수 있어 항상 감싸서 씁니다.
 const PREFIX = 'form-color:';
+const HEX = /^#[0-9A-F]{6}$/;
 
 export function load(key, fallback) {
   try {
@@ -28,7 +29,7 @@ export function clearAll() {
   }
 }
 
-/** 저장값의 모양이 기본값과 같은지 재귀적으로 확인합니다. */
+/** 저장값의 모양이 기본값과 같은지 재귀적으로 확인합니다. 색상은 HEX 형식까지 봅니다. */
 export function sameShape(value, sample) {
   if (Array.isArray(sample)) {
     return (
@@ -44,6 +45,7 @@ export function sameShape(value, sample) {
       Object.keys(sample).every((k) => sameShape(value[k], sample[k]))
     );
   }
+  if (typeof sample === 'string' && HEX.test(sample)) return typeof value === 'string' && HEX.test(value);
   return typeof value === typeof sample && (typeof value !== 'number' || Number.isFinite(value));
 }
 

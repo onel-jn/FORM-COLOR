@@ -11,6 +11,7 @@ import { MAX_SIZE, fontSizeOf, imgHtml, placeholderSvg, toDataUri } from './plac
 import s from './placeholder.module.css';
 
 const DEFAULTS = { width: 1200, height: 800, bg: '#E8DCCB', fg: '#5C452B', text: '', auto: true, fontSize: 64 };
+const isValid = (st) => [st.width, st.height].every((n) => n >= 16 && n <= MAX_SIZE);
 const thumb = (w, h) => {
   const k = 40 / Math.max(w, h);
   return { width: w * k, height: h * k, background: 'var(--accent)' };
@@ -31,7 +32,7 @@ function ratioText(w, h) {
 }
 
 export default function PlaceholderImage() {
-  const [st, set, reset] = useToolState('placeholder-image', DEFAULTS);
+  const [st, set, reset] = useToolState('placeholder-image', DEFAULTS, isValid);
   const { notify } = useApp();
   const svg = placeholderSvg(st);
   const name = `placeholder-${st.width}x${st.height}`;

@@ -16,6 +16,8 @@ const make = (base, scheme) => ({
 });
 const DEFAULTS = make('#B5764A', 'complementary');
 
+const isValid = (st) => st.colors.length === 5 && SCHEMES.some((x) => x.value === st.scheme);
+
 const PRESETS = [
   ['Clay', '#B5764A', 'complementary'], ['Olive', '#7A8450', 'analogous'], ['Harbor', '#2F6690', 'split'],
   ['Plum', '#7B3F61', 'mono'], ['Citrus', '#D9A21B', 'triadic'], ['Ink', '#3A3F58', 'mono'],
@@ -47,7 +49,7 @@ async function drawPng(colors) {
 }
 
 export default function ColorPalette() {
-  const [{ scheme, colors }, set, reset] = useToolState('color-palette', DEFAULTS);
+  const [{ scheme, colors }, set, reset] = useToolState('color-palette', DEFAULTS, isValid);
   const { copy, notify } = useApp();
   const base = colors[0].hex;
   const allLocked = colors.every((c) => c.locked);

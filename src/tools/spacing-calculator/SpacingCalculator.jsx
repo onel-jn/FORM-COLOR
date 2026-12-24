@@ -6,13 +6,16 @@ import { SYSTEMS, buildSpacing, layoutCss, parseSteps, spacingVars, toPx, toRem 
 import s from './spacing.module.css';
 
 const DEFAULTS = { base: 8, steps: SYSTEMS[1].steps, root: 16, unit: 'rem', padY: 4, padX: 4, margin: 6, gap: 3, convert: 24 };
+const isValid = (st) =>
+  !parseSteps(st.steps.join()).error && st.base > 0 && st.root > 0 &&
+  [st.padY, st.padX, st.margin, st.gap].every((n) => Number.isInteger(n) && n > 0);
 const USES = [
   ['padY', 'Padding 세로', '카드 안쪽 위아래 여백'], ['padX', 'Padding 가로', '카드 안쪽 좌우 여백'],
   ['gap', 'Gap', '카드와 카드 사이 간격'], ['margin', 'Margin', '카드 묶음의 바깥 위아래 여백'],
 ];
 
 export default function SpacingCalculator() {
-  const [st, set, reset] = useToolState('spacing-calculator', DEFAULTS);
+  const [st, set, reset] = useToolState('spacing-calculator', DEFAULTS, isValid);
   const [draft, setDraft] = useState(null);
   const parsed = draft === null ? {} : parseSteps(draft);
   const list = buildSpacing(st);

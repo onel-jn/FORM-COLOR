@@ -12,6 +12,9 @@ const DEFAULTS = {
   effect: 'slide', from: 'bottom', distance: 80, scaleFrom: 0.6, degrees: 360, height: 90,
   duration: 0.8, delay: 0, infinite: false, count: 1, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', direction: 'normal',
 };
+const isValid = (st) =>
+  EFFECTS.some((e) => e.value === st.effect) && EASINGS.includes(st.easing) &&
+  DIRECTIONS.includes(st.direction) && ['left', 'right', 'top', 'bottom'].includes(st.from);
 const PRESETS = [
   { name: '부드럽게 등장', value: { effect: 'slide', from: 'bottom', distance: 40, duration: 0.6, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' } },
   { name: '톡 튀어나오기', value: { effect: 'scale', scaleFrom: 0.5, duration: 0.5, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' } },
@@ -28,7 +31,7 @@ const DIRECTION_HINT = {
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default function CssAnimation() {
-  const [st, set, reset] = useToolState('css-animation', DEFAULTS);
+  const [st, set, reset] = useToolState('css-animation', DEFAULTS, isValid);
   const [run, setRun] = useState(() => (reduced() ? 0 : 1)); // 0이면 정지, 바뀔 때마다 처음부터 재생
   const [ended, setEnded] = useState(false);
   const playing = run > 0 && !ended;
