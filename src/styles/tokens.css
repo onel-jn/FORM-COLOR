@@ -1,0 +1,27 @@
+:root {
+  /* 브랜드 컬러 */
+  --background: #f7f5f0;
+  --surface: #ffffff;
+  --primary: #34332f;
+  --secondary: #8c867c;
+  --accent: #b59a7a;
+  --border: #e8e4dc;
+
+  /* 작은 글씨와 입력 테두리용 진한 단계 (WCAG AA / 비텍스트 3:1 충족) */
+  --text-muted: #68635a;
+  --accent-strong: #7f6343;
+  --border-strong: #8c867c;
+  --accent-soft: #f1ebe2;
+  --danger: #9c3d2c;
+  --success: #4a6741;
+
+  --font-display: 'Schibsted Grotesk Variable', 'Pretendard Variable', system-ui, sans-serif;
+  --font-body: 'Pretendard Variable', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-code: ui-monospace, 'SF Mono', Menlo, Consolas, 'D2Coding', monospace;
+
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --header-h: 64px;
+  --page: min(1360px, 100% - clamp(32px, 6vw, 96px));
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
