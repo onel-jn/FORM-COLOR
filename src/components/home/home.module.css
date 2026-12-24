@@ -113,6 +113,17 @@
   gap: 6px;
   overflow-x: auto;
 }
+@media (max-width: 900px) {
+  /* 스크롤바 자리만큼 아래를 비워 제목과 버튼의 가운데를 맞춥니다. */
+  .recents h3 {
+    margin-bottom: 10px;
+  }
+  .recents ul {
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 4px;
+  }
+}
 .recents a {
   display: flex;
   align-items: center;

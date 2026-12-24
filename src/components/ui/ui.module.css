@@ -381,6 +381,8 @@ textarea.text {
 
 /* 코드 */
 .code {
+  --scroll-thumb: #6b675f;
+  --scroll-thumb-hover: #a39d92;
   background: var(--primary);
   color: #f7f5f0;
   border-radius: 0 0 calc(var(--radius-m) - 1px) 0;

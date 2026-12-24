@@ -94,3 +94,35 @@ main:focus {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 스크롤바: 화살표와 배경 없이 얇은 막대만 보여 줍니다. */
+:root {
+  --scroll-thumb: #cfc8bc;
+  --scroll-thumb-hover: var(--border-strong);
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-corner {
+  display: none;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 5px;
+  background: var(--scroll-thumb) content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+/* Firefox는 위 방식을 지원하지 않아 표준 속성을 씁니다. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+}
