@@ -28,7 +28,9 @@ export default function Glassmorphism() {
   const file = useRef();
   const { notify } = useApp();
 
-  useEffect(() => () => photo && URL.revokeObjectURL(photo), [photo]);
+  // 실행 취소로 사진을 되살릴 수 있게, 주소는 화면을 떠날 때 한꺼번에 해제합니다.
+  const urls = useRef([]);
+  useEffect(() => () => urls.current.forEach((u) => URL.revokeObjectURL(u)), []);
 
   // 올린 이미지는 저장하지 않으므로, 다시 열었을 때는 기본 장면을 보여 줍니다.
   const scene = st.scene === 'photo' && !photo ? 'shapes' : st.scene;
@@ -46,6 +48,7 @@ export default function Glassmorphism() {
       const img = new Image();
       img.src = url;
       await img.decode();
+      urls.current.push(url);
       setPhoto(url);
       set({ scene: 'photo' });
     } catch {
@@ -61,6 +64,7 @@ export default function Glassmorphism() {
       toolId="glassmorphism"
       share={share}
       pin
+      extras={[[photo, setPhoto]]}
       onReset={() => { reset(); setPhoto(null); }}
       onRandom={() => set({
         color: pick(['#FFFFFF', '#FFFFFF', '#F7E9D2', '#DCE8EC', '#1F1E1C']), opacity: randInt(8, 50), blur: randInt(4, 32),

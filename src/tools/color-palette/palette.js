@@ -1,4 +1,4 @@
-import { clamp, hexToHsl, hslToHex } from '../../lib/color.js';
+import { clamp, formatHsl, formatRgb, hexToHsl, hslToHex, normalizeHex } from '../../lib/color.js';
 import { pick, randInt } from '../../lib/random.js';
 
 export const SCHEMES = [
@@ -44,5 +44,14 @@ export const fillUnlocked = (colors, next) =>
 export const randomBase = () =>
   hslToHex({ h: randInt(0, 359), s: randInt(28, 78), l: pick([36, 42, 48, 54, 60]) });
 
-export const paletteCss = (colors) =>
-  `:root {\n${colors.map((c, i) => `  --color-${i + 1}: ${c.hex};`).join('\n')}\n}`;
+/** 붙여 넣은 글에서 HEX 색을 순서대로 찾습니다. 세 자리 표기는 일반 단어와 헷갈리지 않게 #이 있을 때만 읽습니다. */
+export const parseColors = (text) =>
+  (text.match(/#(?:[0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-z])|\b[0-9a-f]{6}\b/gi) ?? []).map(normalizeHex);
+
+/** 직접 넣은 색은 고정하고, 다섯 칸 중 남은 칸은 첫 색을 기준으로 채웁니다. */
+export const paletteFrom = (hexes, scheme) =>
+  buildPalette(hexes[0], scheme).map((hex, i) => (hexes[i] ? { hex: hexes[i], locked: true } : { hex, locked: false }));
+
+const FORMATS = { hex: (hex) => hex, rgb: formatRgb, hsl: formatHsl };
+export const paletteCss = (colors, format = 'hex') =>
+  `:root {\n${colors.map((c, i) => `  --color-${i + 1}: ${FORMATS[format](c.hex)};`).join('\n')}\n}`;

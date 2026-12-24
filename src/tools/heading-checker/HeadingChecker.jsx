@@ -52,6 +52,7 @@ export default function HeadingChecker() {
   return (
     <ToolLayout
       toolId="heading-checker"
+      extras={[[html, setHtml]]}
       onReset={() => setHtml(BEFORE)}
       controls={
         <>

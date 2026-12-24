@@ -13,7 +13,7 @@ import { cleanPath, faviconHtml, firstChars, makeIco, manifest } from './favicon
 import { containerRules, itemRules, layoutCss, newItem } from './flex-grid/layout.js';
 import { clampValue, fluidVars, sizeAt, varNames } from './fluid-type/fluid.js';
 import { mergeSaved } from '../lib/storage.js';
-import { buildPalette, fillUnlocked } from './color-palette/palette.js';
+import { buildPalette, fillUnlocked, paletteCss, paletteFrom, parseColors } from './color-palette/palette.js';
 import { addStop, gradientValue } from './gradient-studio/gradient.js';
 import { FONTS, PAIRINGS, googleUrl, nearestWeight } from './font-pairing/fonts.js';
 import { shadowCss } from './box-shadow/shadow.js';
@@ -50,6 +50,19 @@ describe('팔레트', () => {
   it('고정한 색은 바뀌지 않는다', () => {
     const out = fillUnlocked([{ hex: '#111111', locked: true }, { hex: '#222222', locked: false }], ['#AAAAAA', '#BBBBBB']);
     expect(out.map((c) => c.hex)).toEqual(['#111111', '#BBBBBB']);
+  });
+  it('붙여 넣은 글에서 HEX 색만 찾는다', () => {
+    expect(parseColors('#b5764a, 4A89B5 / #abc')).toEqual(['#B5764A', '#4A89B5', '#AABBCC']);
+    expect(parseColors('--color-1: #111111;\n--color-2: #222222;')).toEqual(['#111111', '#222222']);
+    expect(parseColors('264653-2a9d8f-e9c46a')).toHaveLength(3);
+    expect(parseColors('add #12 #12345 #11223344 색상')).toEqual([]);
+  });
+  it('직접 넣은 색은 고정하고 남은 칸을 채운다', () => {
+    const out = paletteFrom(['#B5764A', '#123456'], 'complementary');
+    expect(out).toHaveLength(5);
+    expect(out.map((c) => c.locked)).toEqual([true, true, false, false, false]);
+    expect(out[1].hex).toBe('#123456');
+    expect(paletteCss(out, 'rgb')).toContain('--color-1: rgb(181, 118, 74);');
   });
 });
 

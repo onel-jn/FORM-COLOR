@@ -21,6 +21,7 @@ export default function TypeScale() {
     <ToolLayout
       toolId="type-scale"
       share={share}
+      pin="scroll"
       onReset={reset}
       controls={
         <>

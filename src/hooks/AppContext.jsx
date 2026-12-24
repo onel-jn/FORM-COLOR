@@ -20,10 +20,15 @@ export function AppProvider({ children }) {
   useEffect(() => save('favorites', favorites), [favorites]);
   useEffect(() => save('recents', recents), [recents]);
 
-  const notify = useCallback((message, tone = 'ok') => {
+  /** action({ label, onClick })을 넘기면 버튼이 붙고, 누를 시간을 주려고 더 오래 보여 줍니다. message가 null이면 버튼이 있는 안내를 닫습니다. */
+  const notify = useCallback((message, tone = 'ok', action = null) => {
+    if (message === null) {
+      setToast((t) => (t?.action ? null : t));
+      return;
+    }
     clearTimeout(timer.current);
-    setToast({ message, tone, key: Date.now() });
-    timer.current = setTimeout(() => setToast(null), 2200);
+    setToast({ message, tone, action, key: Date.now() });
+    timer.current = setTimeout(() => setToast(null), action ? 8000 : 2200);
   }, []);
 
   const copy = useCallback(

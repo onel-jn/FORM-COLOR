@@ -43,6 +43,7 @@ export default function FlexGrid() {
       toolId="flex-grid"
       share={share}
       pin
+      extras={[[selected, setSelected]]}
       onReset={() => { reset(); setSelected(0); }}
       controls={
         <>

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link2, RotateCcw, Shuffle, Star } from 'lucide-react';
 import { getCategory, getTool } from '../../data/tools.js';
 import { useApp } from '../../hooks/AppContext.jsx';
+import { useUndo } from '../../hooks/useUndo.js';
 import Button from './Button.jsx';
 import CodeBlock from './CodeBlock.jsx';
 import s from './toolLayout.module.css';
@@ -10,10 +11,13 @@ import s from './toolLayout.module.css';
  * 모든 도구가 함께 쓰는 화면 틀.
  * PC: 왼쪽 설정 / 오른쪽 미리보기와 코드. 모바일: 세로 배치.
  * pin을 켜면 모바일에서 설정을 만지는 동안 미리보기가 화면 아래에 붙어 있습니다.
+ * 미리보기가 길면 pin="scroll"로 그 안에서 스크롤되게 합니다.
+ * extras는 실행 취소 때 함께 되돌릴 [값, 바꾸는 함수] 목록입니다.
  */
-export default function ToolLayout({ toolId, share, controls, preview, previewLabel = 'Preview', previewAction, code, onReset, onRandom, randomLabel = 'Random', actions, pin = false, children }) {
+export default function ToolLayout({ toolId, share, controls, preview, previewLabel = 'Preview', previewAction, code, onReset, onRandom, randomLabel = 'Random', actions, pin = false, extras, children }) {
   const tool = getTool(toolId);
   const { favorites, toggleFavorite, notify, copy } = useApp();
+  const run = useUndo(share, extras);
   const fav = favorites.includes(toolId);
 
   const broken = share?.broken;
@@ -62,21 +66,18 @@ export default function ToolLayout({ toolId, share, controls, preview, previewLa
               <h2>{previewLabel}</h2>
               <div className={s.previewActions}>
                 {previewAction}
-                {onRandom && <Button size="small" variant="ghost" icon={Shuffle} onClick={onRandom}>{randomLabel}</Button>}
+                {onRandom && <Button size="small" variant="ghost" icon={Shuffle} onClick={() => run(onRandom, '새로운 조합으로 바꿨습니다.')}>{randomLabel}</Button>}
                 <Button
                   size="small"
                   variant="ghost"
                   icon={RotateCcw}
-                  onClick={() => {
-                    onReset();
-                    notify('기본값으로 되돌렸습니다.');
-                  }}
+                  onClick={() => run(onReset, '기본값으로 되돌렸습니다.')}
                 >
                   Reset
                 </Button>
               </div>
             </div>
-            <div className={s.stage} data-testid="stage">{preview}</div>
+            <div className={s.stage} data-testid="stage" tabIndex={pin === 'scroll' ? 0 : undefined}>{preview}</div>
           </section>
           {actions && <div className={s.actions}>{actions}</div>}
           {children}

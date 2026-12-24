@@ -468,6 +468,26 @@ textarea.text {
   font-weight: 500;
   animation: toast 0.22s var(--ease);
 }
+.toast button {
+  flex: none;
+  min-height: 32px;
+  margin-block: -6px;
+  margin-right: -8px;
+  padding-inline: 10px;
+  border: 1px solid #a8a297;
+  border-radius: var(--radius-s);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.toast button:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+.toast button:focus-visible {
+  outline-color: #fff;
+}
 @keyframes toast {
   from {
     opacity: 0;
@@ -477,6 +497,12 @@ textarea.text {
 @media (prefers-reduced-motion: reduce) {
   .toast {
     animation: none;
+  }
+}
+/* 화면 아래에 붙는 미리보기를 가리지 않도록 위쪽에 띄웁니다. */
+@media (max-width: 960px) {
+  .toastWrap {
+    inset: calc(var(--header-h) + 12px) 0 auto;
   }
 }
 @media (max-width: 560px) {
@@ -493,9 +519,6 @@ textarea.text {
   .field > .number,
   .color input[type='text'] {
     font-size: 1rem;
-  }
-  .toastWrap {
-    inset: calc(var(--header-h) + 12px) 0 auto;
   }
 }
 @media (max-width: 370px) {

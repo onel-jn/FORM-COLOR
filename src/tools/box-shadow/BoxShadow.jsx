@@ -37,6 +37,7 @@ export default function BoxShadow() {
       toolId="box-shadow"
       share={share}
       pin
+      extras={[[selected, setSelected]]}
       onReset={() => { reset(); setSelected(0); }}
       onRandom={() => set({ layers: randomLayers(active.color) })}
       controls={

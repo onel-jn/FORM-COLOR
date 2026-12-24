@@ -79,6 +79,7 @@ export default function OgImage() {
       toolId="og-image"
       share={share}
       pin
+      extras={[[photo, setPhoto]]}
       onReset={() => { reset(); setPhoto(null); }}
       onRandom={() => {
         const h = randInt(0, 359);

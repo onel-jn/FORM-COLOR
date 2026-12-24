@@ -10,6 +10,7 @@ export default function Toast() {
         <div key={toast.key} className={s.toast}>
           {toast.tone === 'ok' ? <Check size={18} aria-hidden="true" /> : <TriangleAlert size={18} aria-hidden="true" />}
           {toast.message}
+          {toast.action && <button type="button" onClick={toast.action.onClick}>{toast.action.label}</button>}
         </div>
       )}
     </div>

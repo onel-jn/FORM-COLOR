@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { decodeState, encodeState, hasShared } from '../lib/share.js';
 import { load, mergeSaved, save } from '../lib/storage.js';
@@ -34,6 +34,7 @@ export function useToolState(toolId, defaults, isValid) {
   const [first] = useState(() => start(toolId, defaults, isValid, location));
   const [state, setState] = useState(first.state);
   const [incoming, setIncoming] = useState(first.incoming);
+  const history = useRef([]); // useUndo가 쓰는 실행 취소 이력
 
   useEffect(() => {
     if (!incoming) save(`tool:${toolId}`, state);
@@ -69,8 +70,16 @@ export function useToolState(toolId, defaults, isValid) {
         setState(first.own);
       },
       keep: accept,
+      history,
+      /** 지금 설정을 기억해 두고, 부르면 그대로 되돌리는 함수를 돌려줍니다. */
+      snapshot: () => () => {
+        // 공유받은 설정으로 돌아갈 때는 저장된 내 설정도 원래대로 돌려놓습니다.
+        if (incoming) save(`tool:${toolId}`, first.own);
+        setState(state);
+        setIncoming(incoming);
+      },
     }),
-    [incoming, state, first, accept],
+    [toolId, incoming, state, first, accept],
   );
   return [state, set, reset, share];
 }

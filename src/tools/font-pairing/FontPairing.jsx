@@ -76,6 +76,7 @@ export default function FontPairing() {
     <ToolLayout
       toolId="font-pairing"
       share={share}
+      pin="scroll"
       onReset={reset}
       onRandom={() => apply(pick(PAIRINGS.filter((p) => p.heading !== heading.font)))}
       controls={

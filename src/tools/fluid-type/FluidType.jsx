@@ -30,6 +30,7 @@ export default function FluidType() {
     <ToolLayout
       toolId="fluid-type"
       share={share}
+      pin="scroll"
       onReset={reset}
       controls={
         <>

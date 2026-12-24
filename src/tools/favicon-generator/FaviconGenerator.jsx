@@ -113,6 +113,7 @@ export default function FaviconGenerator() {
       toolId="favicon-generator"
       share={share}
       pin
+      extras={[[image, setImage]]}
       onReset={() => { reset(); setImage(null); }}
       onRandom={() => {
         const bg = hslToHex({ h: randInt(0, 359), s: randInt(25, 75), l: pick([22, 32, 45, 82, 90]) });
