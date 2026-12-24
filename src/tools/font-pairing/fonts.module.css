@@ -1,0 +1,65 @@
+.stage {
+  min-width: 0;
+  background: var(--surface);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+  padding: 16px 24px 0;
+}
+.bar > :first-child {
+  width: 190px;
+}
+.bar > :nth-child(2) {
+  flex: 1;
+  min-width: 180px;
+  max-width: 280px;
+}
+.status {
+  padding-inline: 24px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.status:not(:empty) {
+  padding-top: 14px;
+}
+.pair {
+  display: grid;
+}
+.pair[data-compare='true'] {
+  grid-template-columns: 1fr 1fr;
+}
+.specimen {
+  min-width: 0;
+  padding: clamp(24px, 4vw, 48px) clamp(20px, 3.5vw, 48px);
+}
+.specimen + .specimen {
+  border-left: 1px solid var(--border);
+}
+.pairName {
+  margin-bottom: 18px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+.specimen h3 {
+  text-wrap: wrap;
+}
+.body {
+  max-width: 38em;
+  margin-top: 0.9em;
+  white-space: pre-wrap;
+}
+@media (max-width: 720px) {
+  .bar {
+    padding-inline: 16px;
+  }
+  .pair[data-compare='true'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .specimen + .specimen {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+}

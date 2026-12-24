@@ -1,0 +1,29 @@
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 440px;
+  overflow: hidden;
+}
+.target {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 132px;
+  height: 132px;
+  background: var(--primary);
+}
+/* 회전 방향이 보이도록 비대칭 도형을 씁니다. */
+.target i {
+  grid-column: 2;
+  border-radius: 0 0 0 100%;
+  background: var(--accent);
+}
+@media (max-width: 960px) {
+  .stage {
+    min-height: 0;
+    height: 100%;
+  }
+  .target {
+    width: 96px;
+    height: 96px;
+  }
+}

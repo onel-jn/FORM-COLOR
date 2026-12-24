@@ -1,0 +1,68 @@
+.stage {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+}
+.main {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  min-height: 260px;
+  padding: 24px;
+}
+.main p {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+.states {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.states > div {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  min-width: 0;
+  padding: 16px 12px 28px;
+  overflow: hidden;
+}
+.states > div + div {
+  border-left: 1px solid var(--border);
+}
+.states dt {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+.state {
+  cursor: default;
+}
+.warn {
+  padding: 12px 24px;
+  border-top: 1px solid var(--border);
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+@media (max-width: 960px) {
+  .stage {
+    height: 100%;
+  }
+  .main {
+    min-height: 0;
+    padding: 12px;
+  }
+  .main p {
+    display: none;
+  }
+  .states > div {
+    align-content: center;
+    gap: 6px;
+    padding: 8px 4px 14px;
+  }
+  .states dd > * {
+    zoom: 0.6;
+  }
+}

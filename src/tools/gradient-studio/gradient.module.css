@@ -1,0 +1,36 @@
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 440px;
+}
+.stop + .stop {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.stop {
+  display: grid;
+  gap: 10px;
+}
+.remove {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-s);
+}
+.remove:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+.remove:disabled {
+  opacity: 0.35;
+}
+@media (max-width: 960px) {
+  .stage {
+    min-height: 0;
+    height: 100%;
+  }
+  .stage > div {
+    max-height: 100%;
+  }
+}

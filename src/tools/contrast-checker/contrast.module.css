@@ -1,0 +1,122 @@
+.stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 340px;
+  padding: clamp(18px, 3vw, 36px);
+}
+.ratio {
+  font: 600 clamp(3.25rem, 2rem + 5vw, 6.5rem)/0.95 var(--font-display);
+  letter-spacing: -0.05em;
+}
+.ratio span {
+  font-size: 0.5em;
+  letter-spacing: -0.02em;
+}
+.large {
+  font-size: 24px;
+  line-height: 1.4;
+}
+.normal {
+  margin-top: 6px;
+  font-size: 16px;
+}
+.results {
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--border);
+}
+.checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+}
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+.level {
+  width: 48px;
+  white-space: nowrap;
+  font: 600 1.125rem/1 var(--font-display);
+}
+.checks small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+.checks strong {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  color: var(--success);
+  font-weight: 600;
+}
+.checks li[data-pass='false'] strong {
+  color: var(--danger);
+}
+.advice {
+  margin-top: 18px;
+}
+.suggestions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px 32px;
+  margin-top: 18px;
+}
+.suggest h3 {
+  margin-bottom: 6px;
+  font: 600 0.875rem/1.5 var(--font-body);
+  letter-spacing: 0;
+}
+.suggest li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  font-size: 0.875rem;
+}
+.suggest i {
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgb(52 51 47 / 0.2);
+  border-radius: 3px;
+}
+.suggest b {
+  font-weight: 600;
+}
+.suggest li button {
+  margin-left: auto;
+}
+.none,
+.note {
+  color: var(--text-muted);
+}
+.note {
+  margin-top: 18px;
+  font-size: 0.8125rem;
+}
+@media (max-width: 960px) {
+  .stage {
+    min-height: 0;
+    height: 100%;
+  }
+}
+@media (max-width: 560px) {
+  .results {
+    padding-inline: 16px;
+  }
+  .checks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .large {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+}
